@@ -87,6 +87,7 @@ export default function MandatairePage() {
               alt="Portrait d’Anne Géron"
               fill
               preload
+              quality={90}
               className="object-cover object-[50%_16%]"
               sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 42vw, 460px"
             />

@@ -43,8 +43,9 @@ export function Hero() {
             alt="Portrait d’Anne Géron"
             fill
             preload
+            quality={90}
             className="object-cover object-[50%_14%]"
-            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 45vw, 520px"
+            sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 48px), (max-width: 1279px) 45vw, 528px"
           />
         </div>
       </div>

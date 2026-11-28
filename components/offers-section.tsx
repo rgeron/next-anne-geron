@@ -41,12 +41,12 @@ export function OffersSection() {
                   {description}
                 </p>
               </div>
-              <div className="relative aspect-[5/2] overflow-hidden bg-site-sage">
+              <div className="relative aspect-[16/10] max-h-60 shrink-0">
                 <Image
                   src={image}
                   alt=""
                   fill
-                  className="object-cover"
+                  className="object-contain px-4 pb-4"
                   sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 33vw, 380px"
                 />
               </div>
