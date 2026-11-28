@@ -1,13 +1,12 @@
+import type { Metadata } from "next";
 import { sendDevisRequest } from "@/app/actions/send-devis-request.action";
 import { DevisForm } from "@/components/devis-form";
 
-export function metadata() {
-  return {
-    title: "Demande de devis conférence | Anne Géron",
-    description:
-      "Demandez un devis personnalisé pour vos besoins en conférence ou atelier",
-  };
-}
+export const metadata: Metadata = {
+  title: "Demande de devis conférence | Anne Géron",
+  description:
+    "Demandez un devis personnalisé pour vos besoins en conférence ou atelier",
+};
 
 export default function DevisPage() {
   return (

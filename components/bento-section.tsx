@@ -50,7 +50,7 @@ export function BentoSection() {
           <BentoCard
             title="Mes Partenaires"
             href="/partenaires"
-            className="bg-[#8B8589] text-white border-2 border-gray-700 border-opacity-20"
+            className="bg-[#8B8589] text-white border-2 border-gray-700/20"
           />
         </div>
 
@@ -60,7 +60,7 @@ export function BentoSection() {
             preTitle="je suis"
             title="Mandataire Judiciaire à la Protection des Majeurs"
             href="/mandataire"
-            className="bg-[#8B8589] text-white border-2 border-gray-700 border-opacity-20"
+            className="bg-[#8B8589] text-white border-2 border-gray-700/20"
           />
         </div>
       </div>

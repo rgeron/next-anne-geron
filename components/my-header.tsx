@@ -55,7 +55,7 @@ export function Header() {
 
           {/* Dropdown Menu */}
           {isMenuOpen && (
-            <div className="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-[#F5F0E8] ring-1 ring-[#8B8589] ring-opacity-20">
+            <div className="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-[#F5F0E8] ring-1 ring-[#8B8589]/20">
               <div className="py-1">
                 <Link
                   href="/"

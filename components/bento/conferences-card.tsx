@@ -5,7 +5,7 @@ export function ConferencesCard() {
   return (
     <Link
       href="/conferences"
-      className="group block h-full w-full rounded-xl p-8 shadow-xl transition-all hover:scale-[1.02] hover:shadow-2xl bg-[#F5F0E8] text-gray-800 border-2 border-gray-200 border-opacity-20"
+      className="group block h-full w-full rounded-xl p-8 shadow-xl transition-all hover:scale-[1.02] hover:shadow-2xl bg-[#F5F0E8] text-gray-800 border-2 border-gray-200/20"
     >
       <div className="flex h-full w-full flex-col gap-4">
        

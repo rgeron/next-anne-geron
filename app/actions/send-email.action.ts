@@ -16,7 +16,7 @@ const transporter = nodemailer.createTransport({
 
 const schema = z.object({
   name: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
   phone: z.string().min(1),
   message: z.string().min(1),
 });

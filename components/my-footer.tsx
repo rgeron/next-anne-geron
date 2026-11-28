@@ -1,6 +1,6 @@
 "use client";
 
-import { Linkedin, Mail, Phone } from "lucide-react";
+import { ExternalLink, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import { ContactForm } from "./contact-form";
 
@@ -39,7 +39,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:underline"
                   >
-                    <Linkedin size={20} />
+                    <ExternalLink size={20} aria-hidden="true" />
                     voir mon linkedin
                   </a>
                 </div>
@@ -57,7 +57,6 @@ export function Footer() {
               width={400}
               height={400}
               className="object-contain"
-              priority
             />
           </div>
         </div>

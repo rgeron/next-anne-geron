@@ -36,7 +36,7 @@ export function SPCarousel() {
             alt={`Santé Partners ${currentIndex + 1}`}
             fill
             className="object-contain p-2 transition-opacity duration-300"
-            priority
+            preload
           />
         </div>
       </div>

@@ -1,12 +1,11 @@
+import type { Metadata } from "next";
 import { ConsultationContactForm } from "@/components/consultations/consultation-contact-form";
 
-export function metadata() {
-  return {
-    title: "Consultations | Anne Géron",
-    description:
-      "Accompagnement gérontologique, médiation et facilitation de prise de décisions.",
-  };
-}
+export const metadata: Metadata = {
+  title: "Consultations | Anne Géron",
+  description:
+    "Accompagnement gérontologique, médiation et facilitation de prise de décisions.",
+};
 
 export default function ConsultationsPage() {
   return (
@@ -55,7 +54,7 @@ export default function ConsultationsPage() {
         </p>
         <ul className="space-y-4">
           <li className="flex gap-3 text-gray-700 leading-relaxed">
-            <span className="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="mt-1 shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-gray-900">
                 Le maintien à domicile :
@@ -64,7 +63,7 @@ export default function ConsultationsPage() {
             </span>
           </li>
           <li className="flex gap-3 text-gray-700 leading-relaxed">
-            <span className="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="mt-1 shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-gray-900">
                 L&apos;entrée en institution :
@@ -73,7 +72,7 @@ export default function ConsultationsPage() {
             </span>
           </li>
           <li className="flex gap-3 text-gray-700 leading-relaxed">
-            <span className="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="mt-1 shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-gray-900">
                 Le poids des promesses :
@@ -97,7 +96,7 @@ export default function ConsultationsPage() {
         </p>
         <ul className="space-y-4">
           <li className="flex gap-3 text-gray-700 leading-relaxed">
-            <span className="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="mt-1 shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-gray-900">
                 Protéger l&apos;aîné :
@@ -107,7 +106,7 @@ export default function ConsultationsPage() {
             </span>
           </li>
           <li className="flex gap-3 text-gray-700 leading-relaxed">
-            <span className="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="mt-1 shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-gray-900">
                 Adhérer au projet :
@@ -129,7 +128,7 @@ export default function ConsultationsPage() {
         </p>
         <ul className="space-y-4">
           <li className="flex gap-3 text-[#c9d9ca] leading-relaxed">
-            <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-white">
                 Une expertise médico-sociale et juridique :
@@ -139,7 +138,7 @@ export default function ConsultationsPage() {
             </span>
           </li>
           <li className="flex gap-3 text-[#c9d9ca] leading-relaxed">
-            <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-white">
                 Une vision globale :
@@ -149,7 +148,7 @@ export default function ConsultationsPage() {
             </span>
           </li>
           <li className="flex gap-3 text-[#c9d9ca] leading-relaxed">
-            <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
+            <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-[#c9b99a] mt-2" />
             <span>
               <strong className="font-semibold text-white">
                 Un soutien aux aidants :
@@ -167,7 +166,7 @@ export default function ConsultationsPage() {
         <h2 className="text-xl font-semibold mb-6 text-gray-900">Tarifs</h2>
         <div className="grid gap-5 md:grid-cols-2">
           {/* Consultation individuelle */}
-          <div className="flex flex-col justify-between rounded-2xl bg-[#F5F0E8] px-7 py-6 shadow-sm border border-[#e0d5c5]">
+          <div className="flex flex-col justify-between rounded-2xl bg-[#F5F0E8] px-7 py-6 shadow-xs border border-[#e0d5c5]">
             <div>
               <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">
                 Séance individuelle
@@ -184,7 +183,7 @@ export default function ConsultationsPage() {
           </div>
 
           {/* Pack aidant/aidé */}
-          <div className="flex flex-col justify-between rounded-2xl bg-[#2c3e2d] px-7 py-6 shadow-sm">
+          <div className="flex flex-col justify-between rounded-2xl bg-[#2c3e2d] px-7 py-6 shadow-xs">
             <div>
               <p className="text-xs uppercase tracking-widest text-[#a8b8a9] mb-1">
                 Formule
@@ -207,7 +206,7 @@ export default function ConsultationsPage() {
       </section>
 
       {/* Formulaire RDV */}
-      <section className="rounded-2xl bg-[#F5F0E8] px-8 py-10 shadow-sm border border-[#e0d5c5]">
+      <section className="rounded-2xl bg-[#F5F0E8] px-8 py-10 shadow-xs border border-[#e0d5c5]">
         <h2 className="text-xl font-semibold mb-1 text-gray-900">
           Prendre rendez-vous
         </h2>

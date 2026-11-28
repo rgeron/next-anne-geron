@@ -9,7 +9,7 @@ export function ClientMandatairePage() {
       </div>
 
       <section className="mb-14 space-y-5 text-gray-700 text-[1.05rem] leading-relaxed">
-        <div className="rounded-2xl bg-[#F5F0E8] px-7 py-7 shadow-sm border border-[#e0d5c5]">
+        <div className="rounded-2xl bg-[#F5F0E8] px-7 py-7 shadow-xs border border-[#e0d5c5]">
           <h2 className="text-2xl font-semibold text-gray-900 mb-3">
             Métier méconnu d&apos;utilité publique
           </h2>
@@ -21,7 +21,7 @@ export function ClientMandatairePage() {
       </section>
 
       <section className="mb-14">
-        <div className="rounded-2xl bg-[#F5F0E8] px-7 py-7 shadow-sm border border-[#e0d5c5]">
+        <div className="rounded-2xl bg-[#F5F0E8] px-7 py-7 shadow-xs border border-[#e0d5c5]">
           <p className="text-gray-700 leading-relaxed">
             Diplômée du{" "}
             <strong className="font-semibold text-gray-900">

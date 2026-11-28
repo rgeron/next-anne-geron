@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ConferenceCard } from "@/components/conferences/conference-card";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,13 +14,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-export function metadata() {
-  return {
-    title: "Conférences & Ateliers | Anne Géron",
-    description:
-      "Conférences et ateliers sur mesure pour sensibiliser et engager",
-  };
-}
+export const metadata: Metadata = {
+  title: "Conférences & Ateliers | Anne Géron",
+  description:
+    "Conférences et ateliers sur mesure pour sensibiliser et engager",
+};
 
 const conferences = [
   {

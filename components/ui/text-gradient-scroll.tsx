@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion, MotionValue, useScroll, useTransform } from "framer-motion";
+import { motion, MotionValue, useScroll, useTransform } from "motion/react";
 import React, { createContext, useContext, useRef } from "react";
 
 type TextOpacityEnum = "none" | "soft" | "medium";
@@ -77,7 +77,7 @@ function TextGradientScroll({
           const end = start + 1 / words.length;
 
           if (word === "\n") {
-            return <div key={i} className="basis-full" />;
+            return <span key={i} aria-hidden="true" className="basis-full" />;
           }
 
           return type === "word" ? (

@@ -15,7 +15,7 @@ export function CahierCard({
 }: CahierCardProps) {
   return (
     <div className="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-      <div className="h-1.5 bg-gradient-to-r from-stone-400 via-stone-500 to-stone-600" />
+      <div className="h-1.5 bg-linear-to-r from-stone-400 via-stone-500 to-stone-600" />
       <div className="flex flex-col flex-1 p-8 gap-5">
         <div>
           <p className="text-[10px] uppercase tracking-widest text-stone-400 font-medium mb-2">

@@ -1,13 +1,12 @@
+import type { Metadata } from "next";
 import { BMPreview } from "@/components/partners/bm-preview";
 import { SPCarousel } from "@/components/partners/sp-carousel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export function metadata() {
-  return {
-    title: "Partenaires | Anne Géron",
-    description: "Nos partenaires et collaborations",
-  };
-}
+export const metadata: Metadata = {
+  title: "Partenaires | Anne Géron",
+  description: "Nos partenaires et collaborations",
+};
 
 export default function PartenairesPage() {
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -118,9 +118,9 @@ export function Hero() {
             src="/images/logo.jpg"
             alt="Logo"
             width={600}
-            height={300}
-            className="mb-2"
-            priority
+            height={150}
+            className="mb-2 h-auto"
+            preload
           />
           <div className="relative h-[200px] w-full max-w-2xl mx-auto px-4">
             <AnimatePresence mode="wait">

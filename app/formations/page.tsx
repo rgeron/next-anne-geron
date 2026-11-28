@@ -1,15 +1,14 @@
+import type { Metadata } from "next";
 import { FormationCard } from "@/components/formations/formation-card";
 import { Button } from "@/components/ui/button";
 import { BookOpen, ScrollText } from "lucide-react";
 import Link from "next/link";
 
-export function metadata() {
-  return {
-    title: "Formations | Anne Géron",
-    description:
-      "Formations sur mesure adaptées aux enjeux spécifiques de chaque organisation",
-  };
-}
+export const metadata: Metadata = {
+  title: "Formations | Anne Géron",
+  description:
+    "Formations sur mesure adaptées aux enjeux spécifiques de chaque organisation",
+};
 
 const themes = [
   {

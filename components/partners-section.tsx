@@ -1,39 +1,33 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+
+const partnerLogos = [
+  "chaville.png",
+  "generali.png",
+  "happyend.jpg",
+  "harmonie.png",
+  "lilly.jpg",
+  "maison.png",
+  "malakoff.jpeg",
+  "mercer.png",
+  "mgen.jpg",
+  "mma.jpg",
+  "mnt.png",
+  "ouihelp.png",
+  "umr.png",
+  "1001vies.png",
+];
+
+const midpoint = Math.ceil(partnerLogos.length / 2);
+const firstRowLogos = partnerLogos.slice(0, midpoint);
+const secondRowLogos = partnerLogos.slice(midpoint);
 
 export function PartnersSection() {
-  const [partners1, setPartners1] = useState<string[]>([]);
-  const [partners2, setPartners2] = useState<string[]>([]);
   const titleRef = useRef(null);
   const isInView = useInView(titleRef, { once: true, amount: 0.5 });
-
-  useEffect(() => {
-    // Get all partner logos
-    const allPartners = [
-      "chaville.png",
-      "generali.png",
-      "happyend.jpg",
-      "harmonie.png",
-      "lilly.jpg",
-      "maison.png",
-      "malakoff.jpeg",
-      "mercer.png",
-      "mgen.jpg",
-      "mma.jpg",
-      "mnt.png",
-      "ouihelp.png",
-      "umr.png",
-      "1001vies.png"
-    ];
-
-    // Split partners into two groups
-    const midPoint = Math.ceil(allPartners.length / 2);
-    setPartners1(allPartners.slice(0, midPoint));
-    setPartners2(allPartners.slice(midPoint));
-  }, []);
 
   return (
     <section className="py-16 overflow-hidden bg-white mt-10 mb-10">
@@ -52,17 +46,17 @@ export function PartnersSection() {
       {/* First row of logos */}
       <div className="relative flex overflow-x-hidden group">
         <div className="animate-marquee flex items-center space-x-4 py-2">
-          {partners1.map((logo) => (
+          {firstRowLogos.map((logo) => (
             <div
               key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-sm w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
+              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
             >
               <Image
                 src={`/images/partnerslogo/${logo}`}
                 alt={logo.split(".")[0]}
                 width={160}
                 height={70}
-                className="max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
+                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
               />
             </div>
           ))}
@@ -71,17 +65,17 @@ export function PartnersSection() {
           className="animate-marquee flex items-center space-x-4 py-2"
           aria-hidden="true"
         >
-          {partners1.map((logo) => (
+          {firstRowLogos.map((logo) => (
             <div
               key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-sm w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
+              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
             >
               <Image
                 src={`/images/partnerslogo/${logo}`}
                 alt={logo.split(".")[0]}
                 width={160}
                 height={70}
-                className="max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
+                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
               />
             </div>
           ))}
@@ -91,17 +85,17 @@ export function PartnersSection() {
       {/* Second row of logos - moving in opposite direction */}
       <div className="relative flex overflow-x-hidden group mt-8">
         <div className="animate-marquee-reverse flex items-center space-x-4 py-2">
-          {partners2.map((logo) => (
+          {secondRowLogos.map((logo) => (
             <div
               key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-sm w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
+              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
             >
               <Image
                 src={`/images/partnerslogo/${logo}`}
                 alt={logo.split(".")[0]}
                 width={160}
                 height={70}
-                className="max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
+                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
               />
             </div>
           ))}
@@ -110,17 +104,17 @@ export function PartnersSection() {
           className="animate-marquee-reverse flex items-center space-x-4 py-2"
           aria-hidden="true"
         >
-          {partners2.map((logo) => (
+          {secondRowLogos.map((logo) => (
             <div
               key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-sm w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
+              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
             >
               <Image
                 src={`/images/partnerslogo/${logo}`}
                 alt={logo.split(".")[0]}
                 width={160}
                 height={70}
-                className="max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
+                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
               />
             </div>
           ))}

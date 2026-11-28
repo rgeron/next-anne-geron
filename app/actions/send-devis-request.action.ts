@@ -17,7 +17,7 @@ const transporter = nodemailer.createTransport({
 const formationSchema = z.object({
   name: z.string().min(1, "Le nom est requis"),
   organization: z.string().min(1, "L'organisation est requise"),
-  email: z.string().email("Email invalide"),
+  email: z.email("Email invalide"),
   phone: z.string().min(1, "Le téléphone est requis"),
   formationType: z.string().min(1, "Le type de formation est requis"),
   location: z.string().min(1, "Le lieu est requis"),
@@ -28,7 +28,7 @@ const formationSchema = z.object({
 const conferenceSchema = z.object({
   name: z.string().min(1, "Le nom est requis"),
   organization: z.string().min(1, "L'organisation est requise"),
-  email: z.string().email("Email invalide"),
+  email: z.email("Email invalide"),
   phone: z.string().min(1, "Le téléphone est requis"),
   audienceSize: z.string().min(1, "La taille de l'audience est requise"),
   location: z.string().min(1, "Le lieu est requis"),

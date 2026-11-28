@@ -5,7 +5,7 @@ export function FormationsCard() {
   return (
     <Link
       href="/formations"
-      className="group block h-full w-full rounded-xl p-8 shadow-xl transition-all hover:scale-[1.02] hover:shadow-2xl bg-[#F5F0E8] text-gray-800 border-2 border-amber-200 border-opacity-20"
+      className="group block h-full w-full rounded-xl p-8 shadow-xl transition-all hover:scale-[1.02] hover:shadow-2xl bg-[#F5F0E8] text-gray-800 border-2 border-amber-200/20"
     >
       <div className="flex h-full w-full flex-col gap-4">
         <h3 className="text-3xl font-bold">Formations</h3>

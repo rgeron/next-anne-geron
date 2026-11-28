@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { Play, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
@@ -17,7 +17,7 @@ export function YTBCard({ title, image, videoId }: YTBCardProps) {
 
   return (
     <>
-      <Card className="w-[280px] flex-shrink-0 hover:shadow-lg transition-shadow border-red-200 hover:border-red-300 group bg-white">
+      <Card className="w-[280px] shrink-0 hover:shadow-lg transition-shadow border-red-200 hover:border-red-300 group bg-white">
         <CardContent className="p-3">
           {image && (
             <div

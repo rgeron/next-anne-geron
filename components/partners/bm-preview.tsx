@@ -31,7 +31,7 @@ export function BMPreview() {
               alt={`Page ${currentPage + 1}`}
               fill
               className="object-contain transition-opacity duration-300"
-              priority={currentPage === 0}
+              preload={currentPage === 0}
             />
           </div>
         </div>
