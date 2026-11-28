@@ -109,6 +109,8 @@ export function Header() {
         >
           <ul className="flex flex-col gap-0.5 lg:flex-row lg:items-center lg:gap-1">
             {destinations.map(({ href, label }) => {
+              const onPage = pathname === "/" && href.startsWith("/#");
+              const NavigationLink = onPage ? "a" : Link;
               const current =
                 pathname === href
                   ? "page"
@@ -118,17 +120,18 @@ export function Header() {
 
               return (
                 <li key={href}>
-                  <Link
-                    href={href}
+                  <NavigationLink
+                    href={onPage ? href.slice(1) : href}
                     aria-current={current}
                     className={cn(
                       "site-focus flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-site-cream",
                       current && "bg-site-sage font-semibold text-site-forest"
                     )}
-                    onNavigate={closeAndRestoreFocus}
+                    onClick={onPage ? () => setIsOpen(false) : undefined}
+                    onNavigate={onPage ? undefined : closeAndRestoreFocus}
                   >
                     {label}
-                  </Link>
+                  </NavigationLink>
                 </li>
               );
             })}
