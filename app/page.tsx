@@ -1,17 +1,17 @@
-import { BentoSection } from "@/components/bento-section";
+import { AboutSection } from "@/components/about-section";
 import { Hero } from "@/components/my-hero";
+import { OffersSection } from "@/components/offers-section";
 import { PartnersSection } from "@/components/partners-section";
 import { ProjectsSection } from "@/components/projects-section";
-import { TextScrollSection } from "@/components/text-scroll-section";
 
 export default function Home() {
   return (
-    <div className="flex flex-col">
+    <>
       <Hero />
-      <TextScrollSection />
-      <BentoSection />
+      <OffersSection />
+      <AboutSection />
       <PartnersSection />
       <ProjectsSection />
-    </div>
+    </>
   );
 }

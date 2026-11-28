@@ -1,66 +1,34 @@
 "use client";
 
 import { sendConsultationEmail } from "@/app/actions/send-consultation-email.action";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useTransition } from "react";
-import { toast } from "sonner";
+import { emailField, nameField, phoneField, RequestForm } from "@/components/request-form";
 
 export function ConsultationContactForm() {
-  const [isPending, startTransition] = useTransition();
-
-  async function onSubmit(formData: FormData) {
-    startTransition(async () => {
-      const result = await sendConsultationEmail(formData);
-
-      if (result.error) {
-        toast.error(result.error);
-        return;
-      }
-
-      toast.success("Demande envoyée ! Je vous recontacte rapidement.");
-      (
-        document.getElementById("consultation-form") as HTMLFormElement
-      ).reset();
-    });
-  }
-
   return (
-    <form id="consultation-form" action={onSubmit} className="space-y-5">
-      <Input
-        name="name"
-        placeholder="Votre nom"
-        required
-        className="bg-white"
-      />
-      <Input
-        name="email"
-        type="email"
-        placeholder="Votre email"
-        required
-        className="bg-white"
-      />
-      <Input
-        name="phone"
-        placeholder="Votre numéro de téléphone"
-        required
-        className="bg-white"
-      />
-      <Input
-        name="problematique"
-        placeholder="Votre problématique (ex : épuisement aidant, entrée en institution…)"
-        required
-        className="bg-white"
-      />
-      <Textarea
-        name="message"
-        placeholder="Message complémentaire (optionnel)"
-        className="min-h-[100px] bg-white"
-      />
-      <Button type="submit" className="w-full" disabled={isPending}>
-        {isPending ? "Envoi en cours..." : "Prendre rendez-vous"}
-      </Button>
-    </form>
+    <RequestForm
+      id="consultation-form"
+      fields={[
+        nameField,
+        emailField,
+        phoneField,
+        {
+          name: "problematique",
+          label: "Votre situation",
+          hint: "Par exemple, un besoin de soutien comme aidant ou des questions sur le lieu de vie d’un proche.",
+          wide: true,
+        },
+        {
+          name: "message",
+          label: "Message complémentaire",
+          type: "textarea",
+          rows: 4,
+          optional: true,
+          wide: true,
+        },
+      ]}
+      send={sendConsultationEmail}
+      submitLabel="Demander un rappel"
+      successMessage="Votre demande de rappel a bien été envoyée."
+    />
   );
 }

@@ -1,6 +1,7 @@
+import { OfferAction, OfferHeader } from "@/components/offer-header";
+import { OfferThemes } from "@/components/offer-themes";
+import { offers } from "@/lib/offers";
 import type { Metadata } from "next";
-import { ConferenceCard } from "@/components/conferences/conference-card";
-import { Button } from "@/components/ui/button";
 import {
   Accessibility,
   DoorOpen,
@@ -12,10 +13,9 @@ import {
   Stethoscope,
   Users,
 } from "lucide-react";
-import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Conférences & Ateliers | Anne Géron",
+  title: "Conférences et ateliers | Anne Géron",
   description:
     "Conférences et ateliers sur mesure pour sensibiliser et engager",
 };
@@ -78,53 +78,19 @@ const conferences = [
 ];
 
 export default function ConferencesPage() {
+  const offer = offers.conferences;
+
   return (
-    <main className="container mx-auto px-4 py-8 mt-10">
-      <div className="flex flex-col items-center mb-8">
-        <h1 className="text-4xl font-bold mb-2 underline">
-          Conférences & Ateliers
-        </h1>
-      </div>
-
-      <div className="mb-10 max-w-3xl mx-auto">
-        <p className="text-base text-gray-700 leading-relaxed bg-[#F5F0E8] border border-[#e0d5c5] rounded-2xl px-7 py-6 text-center">
-          Si vous êtes une{" "}
-          <strong className="font-semibold text-gray-900">
-            institution de prévoyance
-          </strong>{" "}
-          avec le besoin d&apos;animer les retraités, un{" "}
-          <strong className="font-semibold text-gray-900">bailleur</strong> avec
-          le besoin de créer du lien entre les locataires, ou une{" "}
-          <strong className="font-semibold text-gray-900">mairie</strong> avec
-          le besoin d&apos;apporter de la culture et de la connaissance à vos
-          administrés : alors ces conférences sont pour vous !
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        {conferences.map((conference, index) => (
-          <ConferenceCard
-            key={index}
-            title={conference.title}
-            description={conference.description}
-            icon={conference.icon}
-          />
-        ))}
-      </div>
-
-      <div className="flex justify-center w-full">
-        <Link href="/conferences/devis">
-          <Button
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-base sm:text-lg py-4 px-4 sm:py-6 sm:px-8"
-          >
-            <span className="block sm:hidden">Formuler une demande</span>
-            <span className="hidden sm:block">
-              Formuler une demande pour une conférence personnalisée
-            </span>
-          </Button>
-        </Link>
-      </div>
-    </main>
+    <>
+      <OfferHeader offer={offer}>
+        <OfferAction href={offer.quoteHref}>Demander un devis</OfferAction>
+        <OfferAction href="#themes" secondary>Voir les thèmes</OfferAction>
+      </OfferHeader>
+      <OfferThemes
+        title="Exemples de conférences et d’ateliers"
+        themes={conferences}
+        quoteHref={offer.quoteHref}
+      />
+    </>
   );
 }

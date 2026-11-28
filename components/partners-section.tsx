@@ -1,125 +1,53 @@
-"use client";
-
-import { motion, useInView } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
+import Link from "next/link";
 
-const partnerLogos = [
-  "chaville.png",
-  "generali.png",
-  "happyend.jpg",
-  "harmonie.png",
-  "lilly.jpg",
-  "maison.png",
-  "malakoff.jpeg",
-  "mercer.png",
-  "mgen.jpg",
-  "mma.jpg",
-  "mnt.png",
-  "ouihelp.png",
-  "umr.png",
-  "1001vies.png",
+const partners = [
+  { file: "chaville.png", name: "Ville de Chaville" },
+  { file: "generali.png", name: "Generali" },
+  { file: "happyend.jpg", name: "Happy End" },
+  { file: "harmonie.png", name: "Harmonie Mutuelle" },
+  { file: "lilly.jpg", name: "Lilly" },
+  { file: "maison.png", name: "Maison" },
+  { file: "malakoff.jpeg", name: "Malakoff" },
+  { file: "mercer.png", name: "Mercer" },
+  { file: "mgen.jpg", name: "MGEN" },
+  { file: "mma.jpg", name: "MMA" },
+  { file: "mnt.png", name: "MNT" },
+  { file: "ouihelp.png", name: "Ouihelp" },
+  { file: "umr.png", name: "UMR" },
+  { file: "1001vies.png", name: "1001 Vies" },
 ];
 
-const midpoint = Math.ceil(partnerLogos.length / 2);
-const firstRowLogos = partnerLogos.slice(0, midpoint);
-const secondRowLogos = partnerLogos.slice(midpoint);
-
 export function PartnersSection() {
-  const titleRef = useRef(null);
-  const isInView = useInView(titleRef, { once: true, amount: 0.5 });
-
   return (
-    <section className="py-16 overflow-hidden bg-white mt-10 mb-10">
-      <div className="container mx-auto px-4 mb-6">
-        <motion.h2
-          ref={titleRef}
-          className="text-4xl text-center mb-6 font-agrandir"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+    <section aria-labelledby="partenaires-titre" className="site-shell py-10 text-site-ink sm:py-16">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-5">
+        <h2 id="partenaires-titre" className="font-serif text-3xl font-normal tracking-tight sm:text-4xl">
+          Partenaires
+        </h2>
+        <Link
+          href="/partenaires"
+          className="site-focus inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-site-forest underline-offset-4 hover:underline"
         >
-          Nous avons eu des projets ensemble
-        </motion.h2>
+          Découvrir mes partenariats
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
       </div>
 
-      {/* First row of logos */}
-      <div className="relative flex overflow-x-hidden group">
-        <div className="animate-marquee flex items-center space-x-4 py-2">
-          {firstRowLogos.map((logo) => (
-            <div
-              key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
-            >
-              <Image
-                src={`/images/partnerslogo/${logo}`}
-                alt={logo.split(".")[0]}
-                width={160}
-                height={70}
-                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
-              />
-            </div>
-          ))}
-        </div>
-        <div
-          className="animate-marquee flex items-center space-x-4 py-2"
-          aria-hidden="true"
-        >
-          {firstRowLogos.map((logo) => (
-            <div
-              key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
-            >
-              <Image
-                src={`/images/partnerslogo/${logo}`}
-                alt={logo.split(".")[0]}
-                width={160}
-                height={70}
-                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Second row of logos - moving in opposite direction */}
-      <div className="relative flex overflow-x-hidden group mt-8">
-        <div className="animate-marquee-reverse flex items-center space-x-4 py-2">
-          {secondRowLogos.map((logo) => (
-            <div
-              key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
-            >
-              <Image
-                src={`/images/partnerslogo/${logo}`}
-                alt={logo.split(".")[0]}
-                width={160}
-                height={70}
-                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
-              />
-            </div>
-          ))}
-        </div>
-        <div
-          className="animate-marquee-reverse flex items-center space-x-4 py-2"
-          aria-hidden="true"
-        >
-          {secondRowLogos.map((logo) => (
-            <div
-              key={logo}
-              className="flex items-center justify-center bg-white p-4 sm:p-6 rounded-lg shadow-xs w-[160px] sm:w-[220px] h-[80px] sm:h-[100px]"
-            >
-              <Image
-                src={`/images/partnerslogo/${logo}`}
-                alt={logo.split(".")[0]}
-                width={160}
-                height={70}
-                className="h-auto w-auto max-w-[120px] sm:max-w-[160px] max-h-[50px] sm:max-h-[70px] object-contain"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      <ul className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-site-line bg-site-line min-[400px]:grid-cols-3 sm:grid-cols-5 lg:grid-cols-7">
+        {partners.map(({ file, name }) => (
+          <li key={file} className="flex min-h-20 items-center justify-center bg-white p-3">
+            <Image
+              src={`/images/partnerslogo/${file}`}
+              alt={name}
+              width={160}
+              height={70}
+              className="h-auto max-h-11 w-auto max-w-full object-contain"
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

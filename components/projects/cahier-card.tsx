@@ -1,60 +1,59 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 type CahierCardProps = {
-  title: string | React.ReactNode;
+  title: string;
+  context: string;
   description: string;
-  pdfUrl?: string;
-  pdfs?: { label: string; url: string }[];
+  cover: string;
+  pdfs: readonly { label: string; url: string }[];
 };
 
 export function CahierCard({
   title,
+  context,
   description,
-  pdfUrl,
+  cover,
   pdfs,
 }: CahierCardProps) {
   return (
-    <div className="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-      <div className="h-1.5 bg-linear-to-r from-stone-400 via-stone-500 to-stone-600" />
-      <div className="flex flex-col flex-1 p-8 gap-5">
-        <div>
-          <p className="text-[10px] uppercase tracking-widest text-stone-400 font-medium mb-2">
-            Cahier
-          </p>
-          <h3 className="font-roboto font-bold text-xl leading-snug text-stone-800">
-            {title}
-          </h3>
-        </div>
-        <p className="text-sm text-stone-500 leading-relaxed flex-1">
-          {description}
-        </p>
-        <div className="flex flex-wrap gap-3 pt-4 border-t border-stone-100">
-          {pdfs ? (
-            pdfs.map((pdf, pdfIndex) => (
+    <article className="grid h-full overflow-hidden rounded-xl border border-site-line bg-white lg:grid-cols-[10rem_minmax(0,1fr)]">
+      <div className="grid place-items-center border-b border-site-line bg-site-sage p-4 lg:border-r lg:border-b-0">
+        <Image
+          src={cover}
+          alt=""
+          width={509}
+          height={720}
+          sizes="128px"
+          className="h-auto w-32 max-w-full rounded-sm border border-site-line bg-white shadow-xs"
+        />
+      </div>
+
+      <div className="flex min-w-0 flex-col p-5 lg:p-6">
+        <p className="text-sm font-semibold text-site-forest">{context}</p>
+        <h4 className="mt-1.5 font-serif text-[1.6rem] leading-tight font-normal tracking-tight">
+          {title}
+        </h4>
+        <p className="mt-2 grow leading-relaxed text-site-muted">{description}</p>
+
+        <ul className="mt-4 flex flex-wrap gap-2 border-t border-site-line pt-3">
+          {pdfs.map(({ label, url }) => (
+            <li key={url}>
               <a
-                key={pdfIndex}
-                href={pdf.url}
+                href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-stone-700 hover:bg-stone-900 px-5 py-2.5 rounded-xl transition-colors duration-200"
+                className="site-focus inline-flex min-h-11 items-center gap-1.5 rounded-md border border-site-line px-2.5 text-sm font-semibold text-site-forest hover:border-site-forest hover:bg-site-sage"
               >
-                <ExternalLink className="w-4 h-4" />
-                {pdf.label}
+                {label}
+                <span className="sr-only"> — {title} (PDF, nouvel onglet)</span>
+                <span aria-hidden="true" className="text-xs font-medium text-site-muted">PDF</span>
+                <ArrowUpRight aria-hidden="true" size={15} />
               </a>
-            ))
-          ) : (
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-stone-700 hover:bg-stone-900 px-5 py-2.5 rounded-xl transition-colors duration-200"
-            >
-              <ExternalLink className="w-4 h-4" />
-              Voir un extrait du PDF
-            </a>
-          )}
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </article>
   );
 }

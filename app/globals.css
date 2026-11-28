@@ -27,16 +27,24 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-  --animate-marquee: marquee 25s linear infinite;
-  --animate-marquee-reverse: marquee 25s linear infinite reverse;
+  --color-site-forest: #294638;
+  --color-site-forest-hover: #1d352a;
+  --color-site-ink: #223029;
+  --color-site-muted: #4b584e;
+  --color-site-cream: #f7f3ea;
+  --color-site-sage: #e8eee5;
+  --color-site-sage-hover: #dce7d9;
+  --color-site-line: #d8ded5;
+}
 
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
+@layer components {
+  .site-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+  }
+
+  .site-focus:focus-visible {
+    outline: 2px solid var(--color-site-forest);
+    outline-offset: 3px;
   }
 }
 

@@ -1,8 +1,8 @@
+import { OfferAction, OfferHeader } from "@/components/offer-header";
+import { OfferThemes } from "@/components/offer-themes";
+import { offers } from "@/lib/offers";
 import type { Metadata } from "next";
-import { FormationCard } from "@/components/formations/formation-card";
-import { Button } from "@/components/ui/button";
 import { BookOpen, ScrollText } from "lucide-react";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Formations | Anne Géron",
@@ -62,36 +62,19 @@ const themes = [
 ];
 
 export default function FormationsPage() {
+  const offer = offers.formations;
+
   return (
-    <main className="container mx-auto px-4 py-8 mt-10">
-      <div className="flex flex-col items-center mb-8">
-        <h1 className="text-4xl font-bold mb-2 underline">Formations</h1>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        {themes.map((theme, index) => (
-          <FormationCard
-            key={index}
-            title={theme.title}
-            description={theme.description}
-            icon={theme.icon}
-          />
-        ))}
-      </div>
-
-      <div className="flex justify-center w-full">
-        <Link href="/formations/devis">
-          <Button
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-base sm:text-lg py-4 px-4 sm:py-6 sm:px-8"
-          >
-            <span className="block sm:hidden">Formuler une demande</span>
-            <span className="hidden sm:block">
-              Formuler une demande pour une formation personnalisée
-            </span>
-          </Button>
-        </Link>
-      </div>
-    </main>
+    <>
+      <OfferHeader offer={offer}>
+        <OfferAction href={offer.quoteHref}>Demander un devis</OfferAction>
+        <OfferAction href="#themes" secondary>Voir les thèmes</OfferAction>
+      </OfferHeader>
+      <OfferThemes
+        title="Thèmes de formation"
+        themes={themes}
+        quoteHref={offer.quoteHref}
+      />
+    </>
   );
 }

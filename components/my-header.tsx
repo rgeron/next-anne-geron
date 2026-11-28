@@ -1,105 +1,143 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { offers } from "@/lib/offers";
+import { cn } from "@/lib/utils";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+const destinations = [
+  ...Object.values(offers).map(({ href, title }) => ({ href, label: title })),
+  { href: "/mandataire", label: "Mandataire" },
+  { href: "/#a-propos", label: "À propos" },
+  { href: "/#projects-section", label: "Réalisations" },
+];
+
+const contactClass =
+  "site-focus inline-flex min-h-11 items-center justify-center rounded-full bg-site-forest px-4 text-sm font-semibold text-white hover:bg-site-forest-hover";
+
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
-  // Close menu when clicking outside
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
+    if (!isOpen) return;
+
+    function closeOnOutsidePress(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      ) {
+        setIsOpen(false);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    setIsMenuOpen(false);
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
+  }, [isOpen]);
 
-    if (pathname !== "/") {
-      // If not on home page, navigate home first
-      router.push("/");
-      // Wait for navigation to complete before scrolling
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        element?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    } else {
-      // If already on home page, just scroll
-      const element = document.getElementById(sectionId);
-      element?.scrollIntoView({ behavior: "smooth" });
+  function closeAndRestoreFocus() {
+    if (isOpen) {
+      setIsOpen(false);
+      menuButton.current?.focus();
     }
-  };
+  }
 
   return (
-    <header className="bg-[#8B8589] text-white py-4 relative z-50 shadow-md">
-      <div className="container mx-auto px-4">
-        <nav className="relative" ref={menuRef}>
-          <Button
-            variant="ghost"
-            size="lg"
-            className="text-white transition-colors text-lg font-semibold"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            Menu
-          </Button>
+    <header
+      ref={headerRef}
+      className="relative border-b border-site-line bg-white text-site-ink"
+      onKeyDown={(event) => {
+        if (isOpen && event.key === "Escape") {
+          event.preventDefault();
+          closeAndRestoreFocus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+    >
+      <div className="site-shell flex min-h-18 flex-wrap items-center gap-x-1.5 gap-y-3 py-3.5 lg:flex-nowrap lg:gap-x-5">
+        <Link
+          href="/"
+          aria-label="Anne Géron, accueil"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className="site-focus -ml-1 mr-auto inline-flex min-h-11 shrink-0 items-center rounded-md px-1"
+          onNavigate={closeAndRestoreFocus}
+        >
+          <Image
+            src="/images/logo.jpg"
+            alt=""
+            width={148}
+            height={37}
+            className="h-auto w-[108px] sm:w-[138px]"
+            loading="eager"
+          />
+        </Link>
 
-          {/* Dropdown Menu */}
-          {isMenuOpen && (
-            <div className="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-[#F5F0E8] ring-1 ring-[#8B8589]/20">
-              <div className="py-1">
-                <Link
-                  href="/"
-                  className="block px-4 py-2 text-sm text-gray-800 hover:bg-[#E8DCD0] transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Accueil
-                </Link>
-                <Link
-                  href="/formations"
-                  className="block px-4 py-2 text-sm text-gray-800 hover:bg-[#E8DCD0] transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Formations
-                </Link>
-                <Link
-                  href="/conferences"
-                  className="block px-4 py-2 text-sm text-gray-800 hover:bg-[#E8DCD0] transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Conférences
-                </Link>
-                <Link
-                  href="/consultations"
-                  className="block px-4 py-2 text-sm text-gray-800 hover:bg-[#E8DCD0] transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Consultation
-                </Link>
-                <button
-                  className="block w-full text-left px-4 py-2 text-sm text-gray-800 hover:bg-[#E8DCD0] transition-colors"
-                  onClick={() => scrollToSection("projects-section")}
-                >
-                  Mes Travaux
-                </button>
-                <button
-                  className="block w-full text-left px-4 py-2 text-sm text-gray-800 hover:bg-[#E8DCD0] transition-colors"
-                  onClick={() => scrollToSection("footer")}
-                >
-                  Contact
-                </button>
-              </div>
-            </div>
+        <a
+          href="#footer"
+          className={cn(contactClass, "lg:hidden")}
+          onClick={() => setIsOpen(false)}
+        >
+          Contact
+        </a>
+
+        <button
+          ref={menuButton}
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls="navigation-principale"
+          className="site-focus inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-site-line px-2.5 text-sm font-semibold hover:bg-site-cream lg:hidden"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
+          Menu
+        </button>
+
+        <nav
+          id="navigation-principale"
+          aria-label="Navigation principale"
+          className={cn(
+            "w-full border-t border-site-line py-2 lg:block lg:w-auto lg:border-0 lg:py-0",
+            !isOpen && "hidden"
           )}
+        >
+          <ul className="flex flex-col gap-0.5 lg:flex-row lg:items-center lg:gap-1">
+            {destinations.map(({ href, label }) => {
+              const current =
+                pathname === href
+                  ? "page"
+                  : pathname.startsWith(`${href}/`)
+                    ? "location"
+                    : undefined;
+
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={current}
+                    className={cn(
+                      "site-focus flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-site-cream",
+                      current && "bg-site-sage font-semibold text-site-forest"
+                    )}
+                    onNavigate={closeAndRestoreFocus}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="ml-3 hidden lg:block">
+              <a href="#footer" className={contactClass}>
+                Contact
+              </a>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>

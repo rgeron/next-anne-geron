@@ -1,25 +1,13 @@
 "use server";
 
-import nodemailer from "nodemailer";
+import { escapeHtml, htmlLines, sendRequestMail } from "@/lib/request-mail";
+import { contactDetails, invalidRequest, requiredText } from "@/lib/request-validation";
 import { z } from "zod";
 
-const transporter = nodemailer.createTransport({
-  service: "Gmail",
-  host: "smtp.gmail.com",
-  port: 465,
-  secure: true,
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APPLICATION_SECRET,
-  },
-});
-
 const schema = z.object({
-  name: z.string().min(1),
-  email: z.email(),
-  phone: z.string().min(1),
-  problematique: z.string().min(1),
-  message: z.string().optional(),
+  ...contactDetails,
+  problematique: requiredText("Décrivez brièvement votre situation."),
+  message: z.string().trim().optional(),
 });
 
 export async function sendConsultationEmail(formData: FormData) {
@@ -28,11 +16,11 @@ export async function sendConsultationEmail(formData: FormData) {
     email: formData.get("email"),
     phone: formData.get("phone"),
     problematique: formData.get("problematique"),
-    message: formData.get("message"),
+    message: formData.get("message") ?? undefined,
   });
 
   if (!validatedFields.success) {
-    return { error: "Veuillez remplir tous les champs obligatoires." };
+    return invalidRequest(validatedFields.error);
   }
 
   const { name, email, phone, problematique, message } = validatedFields.data;
@@ -63,26 +51,26 @@ export async function sendConsultationEmail(formData: FormData) {
                 <tr>
                   <td style="padding:12px 0;border-bottom:1px solid #eeebe6;">
                     <p style="margin:0 0 4px 0;color:#8a8a8a;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Nom</p>
-                    <p style="margin:0;color:#2c2c2c;font-size:16px;">${name}</p>
+                    <p style="margin:0;color:#2c2c2c;font-size:16px;">${escapeHtml(name)}</p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:12px 0;border-bottom:1px solid #eeebe6;">
                     <p style="margin:0 0 4px 0;color:#8a8a8a;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Adresse e-mail</p>
-                    <p style="margin:0;font-size:16px;"><a href="mailto:${email}" style="color:#2c3e2d;text-decoration:none;">${email}</a></p>
+                    <p style="margin:0;font-size:16px;"><a href="mailto:${escapeHtml(email)}" style="color:#2c3e2d;text-decoration:none;">${escapeHtml(email)}</a></p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:12px 0;border-bottom:1px solid #eeebe6;">
                     <p style="margin:0 0 4px 0;color:#8a8a8a;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Téléphone</p>
-                    <p style="margin:0;color:#2c2c2c;font-size:16px;">${phone}</p>
+                    <p style="margin:0;color:#2c2c2c;font-size:16px;">${escapeHtml(phone)}</p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:12px 0;${message ? "border-bottom:1px solid #eeebe6;" : ""}">
                     <p style="margin:0 0 8px 0;color:#8a8a8a;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Problématique</p>
                     <div style="background-color:#f9f7f4;border-left:3px solid #c9b99a;padding:16px 20px;border-radius:0 4px 4px 0;">
-                      <p style="margin:0;color:#2c2c2c;font-size:15px;line-height:1.7;">${problematique.replace(/\n/g, "<br>")}</p>
+                      <p style="margin:0;color:#2c2c2c;font-size:15px;line-height:1.7;">${htmlLines(problematique)}</p>
                     </div>
                   </td>
                 </tr>
@@ -93,7 +81,7 @@ export async function sendConsultationEmail(formData: FormData) {
                   <td style="padding:12px 0;">
                     <p style="margin:0 0 8px 0;color:#8a8a8a;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Message complémentaire</p>
                     <div style="background-color:#f9f7f4;border-left:3px solid #c9b99a;padding:16px 20px;border-radius:0 4px 4px 0;">
-                      <p style="margin:0;color:#2c2c2c;font-size:15px;line-height:1.7;">${message.replace(/\n/g, "<br>")}</p>
+                      <p style="margin:0;color:#2c2c2c;font-size:15px;line-height:1.7;">${htmlLines(message)}</p>
                     </div>
                   </td>
                 </tr>`
@@ -134,20 +122,5 @@ ${message ? `\nMessage complémentaire :\n${message}` : ""}
 Ce message a été envoyé depuis le formulaire de consultation du site anne-geron.fr.
   `.trim();
 
-  try {
-    await transporter.sendMail({
-      from: process.env.GMAIL_USER,
-      to: process.env.EMAIL_TO,
-      subject: `Demande de consultation — ${name}`,
-      text,
-      html,
-    });
-
-    return { success: true };
-  } catch (error: unknown) {
-    console.error("Failed to send consultation email:", error);
-    return {
-      error: error instanceof Error ? error.message : "Échec de l'envoi.",
-    };
-  }
+  return sendRequestMail({ subject: `Demande de consultation — ${name}`, text, html });
 }
